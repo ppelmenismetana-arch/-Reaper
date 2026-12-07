@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чистый голос: практика сведения озвучки</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--text:#1d1d1f;--muted:#666;--accent:#c2410c}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1f1f23;--text:#eee;--muted:#a1a1a6;--accent:#fb923c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:32px 16px}
+h1{font-size:2rem;margin:0 0 8px}
+h2{font-size:1.25rem;margin:0 0 8px}
+section{background:var(--card);border-radius:14px;padding:20px;margin:20px 0}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.task{border-left:3px solid var(--accent);padding-left:12px}
+audio{width:100%;margin-top:8px}
+kbd{border:1px solid var(--muted);border-radius:5px;padding:0 5px;font-size:.85em}
+</style>
+</head>
+<body>
+<main>
+<h1>Чистый голос</h1>
+<p class="muted">Короткий курс по сведению озвучки для новичков и «плохие» записи, на которых можно тренироваться. Курс делается по ходу учёбы. Примеры даны для Reaper на macOS.</p>
+
+<section>
+<h2>0. Перед стартом</h2>
+<p>Нужны <a href="https://www.reaper.fm">Reaper</a> и проводные наушники. Выбери их в настройках: <kbd>⌘,</kbd> → Audio → Device. Всегда работай с копией записи и сравнивай «до» и «после».</p>
+</section>
+
+<section>
+<h2>1. Монтаж и паузы</h2>
+<p>Перетащи файл в Reaper. <kbd>S</kbd> разрезает фрагмент по курсору. Вырежи оговорки, кашель и слишком длинные паузы. На склейках делай короткие плавные переходы.</p>
+<p>Не заменяй паузы полной тишиной: подложи тихий фон из той же записи.</p>
+<p class="task">Задание: убери всё лишнее так, чтобы склеек не было слышно.</p>
+<div class="sound" data-file="sounds/01-pauses.wav"></div>
+</section>
+
+<section>
+<h2>2. Чавканье и щелчки</h2>
+<p>Приблизь волну и найди щелчки между словами. Вырежи их или приглуши этот кусочек. Если щелчок внутри слова, режь очень аккуратно и переслушивай всю фразу.</p>
+<p class="task">Задание: убери причмокивания и не «откуси» начала слов.</p>
+<div class="sound" data-file="sounds/02-mouth.wav"></div>
+</section>
+
+<section>
+<h2>3. Фоновый шум</h2>
+<p>Нажми FX на дорожке и добавь ReaFIR. Выбери Mode: Subtract, включи Automatically build noise profile и проиграй участок, где есть только шум. Затем выключи эту галочку.</p>
+<p>Если голос стал «булькать», шумодав слишком сильный. Лёгкий остаточный шум лучше испорченного голоса.</p>
+<p class="task">Задание: сделай шум тише, сохранив естественный тембр.</p>
+<div class="sound" data-file="sounds/03-noise.wav"></div>
+</section>
+
+<section>
+<h2>4. Эквалайзер и свистящие</h2>
+<p>В ReaEQ срежь низ фильтром High Pass примерно до 70–100 Гц. «Бубнёж» часто сидит в районе 200–400 Гц: приберись там на пару дБ. Резкие «с» и «ш» смягчает де-эссер, например бесплатный TDR Nova (обычно где-то 5–9 кГц).</p>
+<p class="task">Задание: голос должен стать разборчивее, но не тоньше и не шепелявее.</p>
+<div class="sound" data-file="sounds/04-eq.wav"></div>
+</section>
+
+<section>
+<h2>5. Громкость и компрессор</h2>
+<p>Сначала подровняй громкие и тихие фразы вручную. Потом добавь ReaComp: Ratio около 3:1, а порог (Threshold) опускай, пока подавление не составит 3–6 дБ.</p>
+<p class="task">Задание: шёпот слышно, крик не бьёт по ушам.</p>
+<div class="sound" data-file="sounds/05-levels.wav"></div>
+</section>
+
+<section>
+<h2>6. Сведение с фоном и экспорт</h2>
+<p>Положи голос и фон на разные дорожки. Приглушай фон там, где звучит речь. Экспорт: <kbd>⌥⌘R</kbd>. Для YouTube ориентируйся примерно на −14 LUFS и пики не выше −1 дБ.</p>
+<p class="task">Задание: каждое слово понятно даже из динамика телефона.</p>
+<div class="sound" data-file="sounds/06-voice.wav"></div>
+<p class="muted">Фон возьми свой или с лицензией, которая это разрешает.</p>
+</section>
+
+<p class="muted">Записи автора с этой страницы можно свободно скачивать и использовать (CC0).</p>
+</main>
+<script>
+document.querySelectorAll('.sound').forEach(box => {
+  const file = box.dataset.file;
+  const audio = document.createElement('audio');
+  audio.controls = true;
+  audio.preload = 'metadata';
+  const link = document.createElement('a');
+  link.href = file;
+  link.download = '';
+  link.textContent = 'Скачать запись';
+  audio.addEventListener('error', () => {
+    box.textContent = 'Запись скоро появится.';
+    box.className = 'muted';
+  });
+  audio.src = file;
+  box.append(audio, link);
+});
+</script>
+</body>
+</html>
